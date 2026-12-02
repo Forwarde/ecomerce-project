@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { addRequest, deleteRequest, readRequests, type CustomerRequest } from "@/lib/requests";
+import { getAdminSession } from "@/lib/admin-session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,9 +40,8 @@ export async function POST(request: Request) {
   return NextResponse.json({ request: customerRequest }, { status: 201 });
 }
 
-export async function GET(request: Request) {
-  const authToken = request.headers.get("cookie")?.match(/(?:^|;\s*)auth-token=([^;]+)/)?.[1];
-  if (authToken !== "true") {
+export async function GET() {
+  if (!getAdminSession()) {
     return NextResponse.json({ error: "Требуется авторизация." }, { status: 401 });
   }
 
@@ -49,6 +49,7 @@ export async function GET(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!getAdminSession()) return NextResponse.json({ error: "Требуется авторизация." }, { status: 401 });
   const body = await request.json() as { id?: string };
   if (!body.id) return NextResponse.json({ error: "Укажите ID заявки." }, { status: 400 });
   const deleted = await deleteRequest(body.id);

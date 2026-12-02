@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+process.env.AUTH_SECRET ??= "playwright-test-secret-only-not-for-production";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   use: {

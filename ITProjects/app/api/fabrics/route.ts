@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
 import type { Fabric } from "@/components/admin/types";
+import { getAdminSession } from "@/lib/admin-session";
 import { readFabrics, writeFabrics } from "@/lib/fabrics-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  if (!getAdminSession()) return NextResponse.json({ error: "Требуется авторизация." }, { status: 401 });
   return NextResponse.json({ fabrics: await readFabrics() });
 }
 
 export async function POST(request: Request) {
+  if (!getAdminSession()) return NextResponse.json({ error: "Требуется авторизация." }, { status: 401 });
   const body = await request.json() as Partial<Fabric>;
   if (!body.sku || !body.name || !body.category || !body.color || !Number.isFinite(body.meters) || (body.meters ?? 0) < 0) {
     return NextResponse.json({ error: "Заполните все поля ткани корректно." }, { status: 400 });
@@ -32,6 +35,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  if (!getAdminSession()) return NextResponse.json({ error: "Требуется авторизация." }, { status: 401 });
   const body = await request.json() as { sku?: string; meters?: number; operation?: "add" | "writeoff" };
   if (!body.sku || !Number.isFinite(body.meters) || (body.meters ?? 0) <= 0 || !body.operation) {
     return NextResponse.json({ error: "Укажите ткань и корректный метраж." }, { status: 400 });
