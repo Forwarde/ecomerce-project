@@ -6,8 +6,9 @@ import { redirect } from "next/navigation";
 export async function login(formData: FormData): Promise<void> {
   const email = formData.get("email");
   const password = formData.get("password");
+  const adminPassword = process.env.ADMIN_PASSWORD;
 
-  if (email !== "admin@atelier.kz" || password !== "admin123") {
+  if (!adminPassword || email !== "admin@atelier.kz" || password !== adminPassword) {
     redirect("/login?error=invalid");
   }
 

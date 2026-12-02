@@ -1,5 +1,8 @@
 .next/
 node_modules/
+.env*.local
 out/
 next-env.d.ts
 npm-debug.log*
+/playwright-report/
+/test-results/

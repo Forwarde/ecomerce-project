@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ordersData from "@/data/orders.json";
 import type { Order, OrderStatus } from "./types";
 import { OrderCard } from "./order-card";
@@ -23,9 +23,40 @@ function loadOrders(): Order[] {
 
 export function KanbanBoard() {
   const [orders, setOrders] = useState<Order[]>(loadOrders);
+  const [trash, setTrash] = useState<Order[]>([]);
   const [draggedOrderId, setDraggedOrderId] = useState<string | null>(null);
   const [hoveredColumn, setHoveredColumn] = useState<OrderStatus | null>(null);
   const [announcement, setAnnouncement] = useState("");
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const [ordersResponse, requestsResponse] = await Promise.all([
+          fetch("/api/orders"),
+          fetch("/api/requests"),
+        ]);
+        if (!ordersResponse.ok || !requestsResponse.ok) throw new Error("Не удалось загрузить заказы.");
+        const ordersData = await ordersResponse.json() as { orders: Order[]; trash: Order[] };
+        const requestsData = await requestsResponse.json() as { requests: { id: string; name: string; phone: string; service: string; message: string; createdAt: string }[] };
+        setOrders([
+          ...requestsData.requests.map((request): Order => ({
+            id: request.id,
+            client: `${request.name} · ${request.phone}`,
+            item: request.service,
+            price: 0,
+            status: "new",
+            dueDate: new Date(request.createdAt).toLocaleDateString("ru-RU"),
+            requestMessage: request.message || undefined,
+          })),
+          ...ordersData.orders,
+        ]);
+        setTrash(ordersData.trash);
+      } catch {
+        setAnnouncement("Не удалось загрузить заказы.");
+      }
+    }
+    void load();
+  }, []);
 
   function moveOrder(orderId: string | null, status: OrderStatus) {
     if (!orderId) {
@@ -40,10 +71,62 @@ export function KanbanBoard() {
     }
 
     setOrders((current) => current.map((item) => item.id === orderId ? { ...item, status } : item));
+    void fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: orderId, status }),
+    }).catch(() => setAnnouncement("Не удалось сохранить этап заказа."));
     const statusTitle = columns.find((column) => column.id === status)?.title ?? status;
     setAnnouncement(`Заказ ${order.id} перемещён в этап «${statusTitle}».`);
     setDraggedOrderId(null);
     setHoveredColumn(null);
+  }
+
+  async function deleteOrder(orderId: string) {
+    const order = orders.find((item) => item.id === orderId);
+    if (!order) return;
+    if (orderId.startsWith("REQ-")) {
+      const response = await fetch("/api/requests", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: orderId }),
+      });
+      if (!response.ok) {
+        setAnnouncement("Не удалось удалить заявку.");
+        return;
+      }
+    } else {
+      const response = await fetch("/api/orders", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: orderId }),
+      });
+      if (!response.ok) {
+        setAnnouncement("Не удалось удалить заказ.");
+        return;
+      }
+    }
+    setOrders((current) => current.filter((item) => item.id !== orderId));
+    if (!orderId.startsWith("REQ-")) setTrash((current) => [order, ...current]);
+    setAnnouncement(`Заказ ${order.id} перемещён в корзину.`);
+  }
+
+  async function restoreOrder(orderId: string) {
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: orderId }),
+    });
+    if (!response.ok) {
+      setAnnouncement("Не удалось восстановить заказ.");
+      return;
+    }
+    const order = trash.find((item) => item.id === orderId);
+    if (order) {
+      setTrash((current) => current.filter((item) => item.id !== orderId));
+      setOrders((current) => [order, ...current]);
+      setAnnouncement(`Заказ ${order.id} восстановлен.`);
+    }
   }
 
   return (
@@ -72,6 +155,7 @@ export function KanbanBoard() {
                     }}
                     onDragStart={setDraggedOrderId}
                     onStatusChange={moveOrder}
+                    onDelete={deleteOrder}
                     order={order}
                     statusOptions={columns}
                   />
@@ -81,6 +165,19 @@ export function KanbanBoard() {
             );
           })}
         </div>
+        {trash.length > 0 && (
+          <section className="panel trash-panel" aria-label="Корзина заказов">
+            <div className="panel-heading"><strong>Корзина заказов</strong><span className="badge">{trash.length}</span></div>
+            <div className="trash-list">
+              {trash.map((order) => (
+                <div className="trash-row" key={order.id}>
+                  <div><strong>{order.client}</strong><div className="muted">{order.id} · {order.item}</div></div>
+                  <button className="button button-outline" onClick={() => void restoreOrder(order.id)} type="button">Восстановить</button>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

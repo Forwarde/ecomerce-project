@@ -1,4 +1,5 @@
 import type { Order, OrderStatus } from "./types";
+import { Trash2 } from "lucide-react";
 
 type OrderCardProps = {
   order: Order;
@@ -6,9 +7,10 @@ type OrderCardProps = {
   onDragStart: (orderId: string) => void;
   onDragEnd: () => void;
   onStatusChange: (orderId: string, status: OrderStatus) => void;
+  onDelete: (orderId: string) => void;
 };
 
-export function OrderCard({ order, statusOptions, onDragStart, onDragEnd, onStatusChange }: OrderCardProps) {
+export function OrderCard({ order, statusOptions, onDragStart, onDragEnd, onStatusChange, onDelete }: OrderCardProps) {
   return (
     <article
       aria-label={`${order.id}, ${order.client}, ${order.item}`}
@@ -20,7 +22,8 @@ export function OrderCard({ order, statusOptions, onDragStart, onDragEnd, onStat
       <div className="order-card-id">{order.id}</div>
       <h3>{order.client}</h3>
       <p>{order.item}</p>
-      <div className="order-card-footer"><span className="muted">Срок: {order.dueDate}</span><span className="price">{order.price.toLocaleString("ru-RU")} ₸</span></div>
+      {order.requestMessage && <p className="muted">{order.requestMessage}</p>}
+      <div className="order-card-footer"><span className="muted">Срок: {order.dueDate}</span><span className="price">{order.price ? `${order.price.toLocaleString("ru-RU")} ₸` : "По запросу"}</span></div>
       <label className="order-card-status">
         <span>Этап заказа</span>
         <select
@@ -34,6 +37,7 @@ export function OrderCard({ order, statusOptions, onDragStart, onDragEnd, onStat
           {statusOptions.map((status) => <option key={status.id} value={status.id}>{status.title}</option>)}
         </select>
       </label>
+      <button className="order-card-delete" onClick={() => onDelete(order.id)} type="button"><Trash2 size={14} />Удалить в корзину</button>
     </article>
   );
 }

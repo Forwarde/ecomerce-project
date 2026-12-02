@@ -7,6 +7,7 @@ export type Order = {
   price: number;
   status: OrderStatus;
   dueDate: string;
+  requestMessage?: string;
 };
 
 export type Fabric = {
