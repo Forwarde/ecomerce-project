@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вопросы по наблюдению и запуску (Observability)
+    url: https://github.com/Forwarde/ecomerce-project/blob/main/docs/observability-guide.md
+    about: Инструкция по запуску Prometheus, Grafana, cAdvisor, Blackbox и Uptime Kuma.
+  - name: Методология DORA
+    url: https://github.com/Forwarde/ecomerce-project/blob/main/docs/dora-methodology.md
+    about: Как считаются Deployment Frequency, Lead Time, CFR и MTTR.

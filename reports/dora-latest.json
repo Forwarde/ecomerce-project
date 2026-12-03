@@ -1,0 +1,52 @@
+{
+  "repository": "Forwarde/ecomerce-project",
+  "generated_at": "2026-12-03 04:30 UTC",
+  "window_days": 30,
+  "window_from": "2026-11-03T04:30:41Z",
+  "window_to": "2026-12-03T04:30:41Z",
+  "methodology": "DORA (Accelerate) via GitHub Deployments API and incident-labeled Issues",
+  "data_sources": {
+    "deployments": "/repos/Forwarde/ecomerce-project/deployments (+ statuses)",
+    "incidents": "/repos/Forwarde/ecomerce-project/issues?labels=incident"
+  },
+  "raw_counts": {
+    "deployments_in_window": 0,
+    "by_environment": {},
+    "incident_issues_closed": 0,
+    "linked_commit_deployment_pairs": 0
+  },
+  "metrics": {
+    "deployment_frequency": {
+      "value": null,
+      "display": "N/A",
+      "per_week": null,
+      "per_day": null,
+      "successful": 0,
+      "total": 0,
+      "level": "N/A",
+      "note": "Deployment-события за период не найдены (Deployments API пуст)."
+    },
+    "lead_time_for_changes": {
+      "value": null,
+      "display": "N/A",
+      "samples": 0,
+      "level": "N/A",
+      "note": "Нет достоверной связи commit -> deployment. Lead Time не подменяется временем PR -> merge."
+    },
+    "change_failure_rate": {
+      "value": null,
+      "display": "N/A",
+      "failed": 0,
+      "total": 0,
+      "level": "N/A",
+      "note": "Нет deployment-событий для расчёта CFR."
+    },
+    "mean_time_to_restore": {
+      "value": null,
+      "display": "N/A",
+      "samples": 0,
+      "level": "N/A",
+      "note": "Нет закрытых Issues с меткой `incident` за период; MTTR недоступен."
+    }
+  }
+}

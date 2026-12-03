@@ -1,0 +1,14 @@
+modules:
+  # Ожидаем успешный HTTP 2xx. Для защищённого /admin middleware выполняет
+  # редирект (307) на /login; follow_redirects: true позволяет корректно
+  # учитывать ожидаемый redirect как доступность, а не как сбой.
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      valid_status_codes: [200]
+      method: GET
+      follow_redirects: true
+      preferred_ip_protocol: ip4
+      ip_protocol_fallback: true

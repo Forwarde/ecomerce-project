@@ -6,9 +6,19 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'k6 сценарий для запуска'
+        required: true
+        default: 'load'
+        type: choice
+        options:
+          - smoke
+          - load
+          - stress
 
 jobs:
-  k6-load-test:
+  k6-tests:
     runs-on: ubuntu-latest
 
     steps:
@@ -25,7 +35,7 @@ jobs:
       - name: Install dependencies & build Next.js app
         working-directory: ./ITProjects
         run: |
-          npm install
+          npm ci
           npm run build
 
       - name: Start Next.js application in background
@@ -44,16 +54,37 @@ jobs:
       - name: Setup k6
         uses: grafana/setup-k6-action@v1
 
-      - name: Run k6 Load Test
-        run: |
-          k6 run k6/load-test.js --summary-export=k6-summary.json
-          echo "## 🚀 k6 Load Test Completed" >> $GITHUB_STEP_SUMMARY
-          echo "Target: \`http://localhost:3000\`" >> $GITHUB_STEP_SUMMARY
+      # На push/PR (inputs.scenario пусто) выполняются smoke + load.
+      # При ручном запуске выполняется только выбранный сценарий.
+      - name: Run k6 Smoke Test
+        if: ${{ github.event.inputs.scenario == '' || github.event.inputs.scenario == 'smoke' }}
+        run: k6 run k6/smoke-test.js --summary-export=k6-smoke-summary.json
 
-      - name: Upload k6 Summary Artifact
+      - name: Run k6 Load Test
+        if: ${{ github.event.inputs.scenario == '' || github.event.inputs.scenario == 'load' }}
+        env:
+          ATELIERFLOW_SESSION: ${{ secrets.ATELIERFLOW_SESSION }}
+        run: k6 run k6/load-test.js -e ATELIERFLOW_SESSION="${ATELIERFLOW_SESSION}" --summary-export=k6-load-summary.json
+
+      - name: Run k6 Stress Test
+        if: ${{ github.event.inputs.scenario == 'stress' }}
+        run: k6 run k6/stress-test.js --summary-export=k6-stress-summary.json
+
+      - name: Publish k6 summary
+        if: always()
+        run: |
+          echo "## 🚀 k6 Load Testing" >> $GITHUB_STEP_SUMMARY
+          echo "Target: \`http://localhost:3000\`" >> $GITHUB_STEP_SUMMARY
+          echo "SLA thresholds: p(95) < 1000 ms, http_req_failed < 5%" >> $GITHUB_STEP_SUMMARY
+          for f in k6-smoke-summary.json k6-load-summary.json k6-stress-summary.json; do
+            if [ -f "$f" ]; then echo "- generated \`$f\`" >> $GITHUB_STEP_SUMMARY; fi
+          done
+
+      - name: Upload k6 Summary Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: k6-load-test-summary
-          path: k6-summary.json
+          name: k6-summaries
+          path: k6-*-summary.json
+          if-no-files-found: warn
           retention-days: 7

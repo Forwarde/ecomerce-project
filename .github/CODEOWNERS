@@ -1,0 +1,23 @@
+# Code owners — AtelierFlow
+
+# По умолчанию владелец всего репозитория
+*       @Forwarde
+
+# Инфраструктура и CI/CD
+/.github/           @Forwarde
+/docker-compose.yml @Forwarde
+/DockerFile         @Forwarde
+/monitoring/        @Forwarde
+
+# Приложение
+/ITProjects/        @Forwarde
+
+# Скрипты PM-автоматизации и DORA
+/scripts/           @Forwarde
+
+# Нагрузочное тестирование
+/k6/                @Forwarde
+
+# Документация и лабораторные работы
+/docs/              @Forwarde @Forwardzhemae
+README.md           @Forwarde @Forwardzhemae

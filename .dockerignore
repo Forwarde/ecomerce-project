@@ -1,0 +1,30 @@
+# Docker build context exclusions
+
+# VCS
+.git
+.gitignore
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules
+**/node_modules
+ITProjects/node_modules
+.next
+**/.next
+ITProjects/.next
+
+# Python
+__pycache__
+**/__pycache__
+*.pyc
+.venv
+
+# Локальные артефакты и логи
+reports/*.tmp
+*.log
+k6-summary*.json
+k6-*-summary.json

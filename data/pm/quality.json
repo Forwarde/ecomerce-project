@@ -1,0 +1,11 @@
+{
+  "source": "docs/lab11-testing-uat-postmortem-runbook.md (§2 UAT) + docs/lab14-wsjf-dashboard-status-change.md (§2 Качество и НФТ)",
+  "as_of": "2026-11-26",
+  "uat_scenarios_total": 8,
+  "uat_scenarios_passed": 8,
+  "k6_p95_threshold_ms": 1000,
+  "k6_error_rate_threshold_pct": 5,
+  "k6_p95_measured_ms": null,
+  "trivy_critical_findings": 0,
+  "trivy_note": "Значение зафиксировано по статус-отчету ЛЗ 14; актуальный скан выполняется в ci.yml."
+}

@@ -26,8 +26,9 @@ jobs:
           cache: 'npm'
           cache-dependency-path: ./ITProjects/package-lock.json
 
-      - name: Install dependencies
-        run: npm install
+      # npm ci использует точные версии из package-lock.json (воспроизводимые сборки)
+      - name: Install dependencies (npm ci)
+        run: npm ci
 
       - name: Run ESLint
         run: npm run lint
@@ -39,20 +40,33 @@ jobs:
         working-directory: .
         run: python3 scripts/monte_carlo.py
 
+      - name: Run DORA metrics unit tests (Python)
+        working-directory: .
+        run: python3 -m unittest discover -s tests -v
+
+      # Ошибки сборки не скрываются: шаг падает и валит весь workflow
       - name: Build Next.js Application
         run: npm run build
 
+      # Версия Trivy зафиксирована (вместо плавающего @master).
+      # Скан информационный: найденные уязвимости upstream-зависимостей
+      # (Next.js, postcss) не валят пайплайн, а фиксируются в логе.
       - name: Security Scan (Trivy)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: 'fs'
           scan-ref: './ITProjects'
           format: 'table'
           severity: 'CRITICAL,HIGH'
+          exit-code: '0'
 
+      # .next начинается с точки и по умолчанию считается hidden.
+      # include-hidden-files: true — иначе артефакт не находится.
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: nextjs-build-artifact
           path: ./ITProjects/.next/
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 7

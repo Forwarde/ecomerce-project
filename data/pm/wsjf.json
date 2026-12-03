@@ -1,0 +1,16 @@
+{
+  "source": "docs/lab14-wsjf-dashboard-status-change.md (§1 Приоритизация портфеля по WSJF)",
+  "as_of": "2026-11-30",
+  "initiatives": [
+    { "id": "IN-01", "name": "Авторезервирование метража ткани при создании заказа", "business_value": 13, "time_criticality": 8, "risk_reduction": 13, "cost_of_delay": 34, "job_size": 3, "wsjf": 11.33, "decision": "В работу немедленно (Топ-1)" },
+    { "id": "IN-02", "name": "Защита /admin, аудит ПДн и гейт Trivy + k6 в CI", "business_value": 8, "time_criticality": 13, "risk_reduction": 13, "cost_of_delay": 34, "job_size": 3, "wsjf": 11.33, "decision": "В работу немедленно (Топ-2)" },
+    { "id": "IN-03", "name": "Копирование мерок клиента из прошлого заказа в 1 клик", "business_value": 13, "time_criticality": 5, "risk_reduction": 3, "cost_of_delay": 21, "job_size": 2, "wsjf": 10.50, "decision": "В работу немедленно (Топ-3)" },
+    { "id": "IN-04", "name": "ИИ-парсер текстовых заявок из WhatsApp (Human-in-the-Loop)", "business_value": 8, "time_criticality": 5, "risk_reduction": 5, "cost_of_delay": 18, "job_size": 3, "wsjf": 6.00, "decision": "Следующая волна (Release 3.1)" },
+    { "id": "IN-05", "name": "Экспорт реестра заказов и остатков тканей в CSV/Excel", "business_value": 8, "time_criticality": 3, "risk_reduction": 3, "cost_of_delay": 14, "job_size": 3, "wsjf": 4.67, "decision": "В бэклог Release 3.1" },
+    { "id": "IN-06", "name": "Уведомления клиенту в Telegram о готовности примерки", "business_value": 8, "time_criticality": 5, "risk_reduction": 2, "cost_of_delay": 15, "job_size": 5, "wsjf": 3.00, "decision": "Отложить на Q2" },
+    { "id": "IN-07", "name": "Мультиязычный интерфейс kk / ru / en для витрины", "business_value": 5, "time_criticality": 5, "risk_reduction": 3, "cost_of_delay": 13, "job_size": 5, "wsjf": 2.60, "decision": "Отложить на Q2" },
+    { "id": "IN-08", "name": "Онлайн-эквайринг (Kaspi Pay / Halyk Epay)", "business_value": 13, "time_criticality": 3, "risk_reduction": 5, "cost_of_delay": 21, "job_size": 13, "wsjf": 1.62, "decision": "Низкий WSJF из-за большого Job Size" },
+    { "id": "IN-09", "name": "Двусторонняя интеграция с 1С:Бухгалтерией", "business_value": 8, "time_criticality": 2, "risk_reduction": 5, "cost_of_delay": 15, "job_size": 13, "wsjf": 1.15, "decision": "Отложить (высокий риск и размер)" },
+    { "id": "IN-10", "name": "Нативное мобильное приложение iOS/Android", "business_value": 5, "time_criticality": 1, "risk_reduction": 1, "cost_of_delay": 7, "job_size": 20, "wsjf": 0.35, "decision": "Отклонить" }
+  ]
+}

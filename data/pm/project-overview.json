@@ -1,0 +1,13 @@
+{
+  "source": "docs/lab14-wsjf-dashboard-status-change.md (§2 Дашборд руководителя, §3 Статус-отчет)",
+  "as_of": "2026-11-30",
+  "project": "AtelierFlow — ИС учета заказов, мерок и склада тканей",
+  "status": "GREEN",
+  "status_note": "Локальный AMBER по гигиене старых Issues и открытому PR #6",
+  "milestones": [
+    { "name": "Веха 1: MVP и CI (Неделя 5)", "plan": 100, "fact": 100 },
+    { "name": "Веха 2: Панель /admin и РК-1 (Неделя 8)", "plan": 100, "fact": 100 },
+    { "name": "Веха 3: DORA, k6 и UAT (Неделя 11)", "plan": 100, "fact": 100 },
+    { "name": "Веха 4: ИИ-функция, WSJF и Защита (Неделя 15)", "plan": 100, "fact": 95 }
+  ]
+}

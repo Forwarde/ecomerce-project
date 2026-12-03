@@ -31,6 +31,8 @@ $$\text{WSJF} = \frac{\text{Cost of Delay}}{\text{Job Size}}$$
 
 Интерактивная версия дашборда (Streamlit / Python CLI) доступна в скрипте [`scripts/executive_dashboard.py`](../scripts/executive_dashboard.py).
 
+> ✅ **Обновление (финальный апгрейд).** В дашборде удалены hardcoded-значения. Данные загружаются динамически через [`scripts/dashboard_data.py`](../scripts/dashboard_data.py) из `data/pm/*.json`, [`docs/lab03-tco-roi.csv`](./lab03-tco-roi.csv) и GitHub API. У каждого блока выводится **источник** и **дата**; при отсутствии источника показывается `Data unavailable / Деректер жеткіліксіз`. Разделов — 7 (Project Overview, DORA, Flow, Quality, Budget & FinOps, Risk Management, Backlog & WSJF).
+
 ```mermaid
 xychart-beta
     title "Прогресс по вехам (План vs Факт, % готовности)"
@@ -43,10 +45,12 @@ xychart-beta
 | :--- | :--- | :---: | :---: | :---: |
 | **Вехи и сроки** | Завершение 3 инкрементов и артефактов портфолио | Неделя 15 | Неделя 14–15 (95% готово) | 🟢 **GREEN** |
 | **Метрики потока** | `p85 Cycle Time` / `Throughput` | ≤ 48 ч / ≥ 4 зад./нед. | **42 ч** / **5 зад./нед.** | 🟢 **GREEN** |
-| **Метрики DORA** | Deploy Freq / Lead Time / CFR / MTTR | High Performer | 5.2/нед. / 4.5 ч / 14.3% / 1.2 ч | 🟢 **GREEN** |
+| **Метрики DORA** | Deploy Freq / Lead Time / CFR / MTTR | High Performer | `N/A` — нет deployment-событий и incident-issues (см. ЛЗ 10, §2-бис) | ⚪ **N/A** |
 | **Бюджет (CAPEX + OPEX)** | Прямые затраты на лицензии и инфраструктуру | ≤ 120 000 ₸/год | **0 ₸ лицензии** / 10 000 ₸/мес. VPS | 🟢 **GREEN** |
-| **Качество и НФТ** | `k6 p95` и уязвимости `Trivy` | `< 1000 мс` / `0 CRITICAL` | **Зеленый `k6.yml`** / `0 CRITICAL` | 🟢 **GREEN** |
+| **Качество и НФТ** | `k6 p95` и уязвимости `Trivy` | `< 1000 мс` / `0 CRITICAL` | **k6 p95 ≈ 16 мс** (локально) / Trivy: HIGH в upstream-зависимостях (Next.js, postcss) | 🟡 **AMBER** |
 | **Риски и зависимости** | Открытый `PR #6` (Docker) и 14 старых Issues | 0 старых PR > 2 дн. | 1 PR открыт, 14 Issues к чистке | 🟡 **AMBER** |
+
+> ⚠️ Строки **DORA** и **Качество** обновлены по итогам финального апгрейда: старые значения (`5.2/нед.`, `4.5 ч`, `14.3%`, `1.2 ч`, `0 CRITICAL`) были получены по некорректной методике и не подтверждены реальными данными. Актуальные значения берутся из динамического дашборда; Trivy-находки относятся к upstream-зависимостям (план — обновление версий).
 
 ---
 

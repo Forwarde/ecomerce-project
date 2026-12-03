@@ -14,8 +14,8 @@
 | **7** | **RAID-лог (20 рисков), модель угроз STRIDE, чек-лист соответствия** | 7 | [`docs/lab07-raid-stride-compliance.md`](./lab07-raid-stride-compliance.md) |
 | **8** | **SoW, SLA/SLO (Error Budget), бюджет и FinOps юнит-экономика** | 8 | [`docs/lab08-sow-sla-budget-finops.md`](./lab08-sow-sla-budget-finops.md) |
 | **9** | **Отчет по метрикам потока за 2 спринта (CFD) и ретроспектива** | 9 | [`docs/lab09-sprints-flow-metrics.md`](./lab09-sprints-flow-metrics.md) |
-| **10** | **CI/CD-пайплайн и дашборд 4 метрик DORA** | 10 | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)<br>[`.github/workflows/dora.yml`](../.github/workflows/dora.yml)<br>[`scripts/dora_dashboard.py`](../scripts/dora_dashboard.py)<br>[`docs/lab10-dora-release-plan.md`](./lab10-dora-release-plan.md) |
-| **11** | **План тестирования, k6, протокол UAT, Postmortem, Runbook** | 11 | [`k6/load-test.js`](../k6/load-test.js)<br>[`.github/workflows/k6.yml`](../.github/workflows/k6.yml)<br>[`docs/lab11-testing-uat-postmortem-runbook.md`](./lab11-testing-uat-postmortem-runbook.md) |
+| **10** | **CI/CD-пайплайн и дашборд 4 метрик DORA** | 10 | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)<br>[`.github/workflows/dora.yml`](../.github/workflows/dora.yml)<br>[`scripts/dora_metrics.py`](../scripts/dora_metrics.py)<br>[`scripts/dora_dashboard.py`](../scripts/dora_dashboard.py)<br>[`tests/test_dora_metrics.py`](../tests/test_dora_metrics.py)<br>[`docs/dora-methodology.md`](./dora-methodology.md)<br>[`docs/lab10-dora-release-plan.md`](./lab10-dora-release-plan.md) |
+| **11** | **План тестирования, k6, протокол UAT, Postmortem, Runbook** | 11 | [`k6/smoke-test.js`](../k6/smoke-test.js)<br>[`k6/load-test.js`](../k6/load-test.js)<br>[`k6/stress-test.js`](../k6/stress-test.js)<br>[`.github/workflows/k6.yml`](../.github/workflows/k6.yml)<br>[`docs/lab11-testing-uat-postmortem-runbook.md`](./lab11-testing-uat-postmortem-runbook.md) |
 | **12** | **Карточка ИИ-функции, eval-набор (30 шт.), расчет инференса** | 12 | [`docs/lab12-ai-feature-evals-cost.md`](./lab12-ai-feature-evals-cost.md)<br>[`docs/lab12-eval-dataset.csv`](./lab12-eval-dataset.csv) |
 | **13** | **Автоматизация PM-процесса + журнал верификации ИИ** | 13 | [`scripts/pm_ai_assistant.py`](../scripts/pm_ai_assistant.py)<br>[`.github/workflows/pm-assistant.yml`](../.github/workflows/pm-assistant.yml)<br>[`docs/lab13-pm-ai-assistant.md`](./lab13-pm-ai-assistant.md) |
 | **14** | **Таблица WSJF, дашборд руководителя, статус-отчет, Change Plan** | 14 | [`docs/lab14-wsjf-dashboard-status-change.md`](./lab14-wsjf-dashboard-status-change.md)<br>[`scripts/executive_dashboard.py`](../scripts/executive_dashboard.py) |
@@ -25,3 +25,15 @@
 
 ### 🔗 Живые результаты автоматизации (GitHub Actions)
 - **Все прогоны CI, DORA, k6 и PM-ассистента:** [GitHub Actions Dashboard](https://github.com/Forwarde/ecomerce-project/actions)
+
+---
+
+### 🧭 Финальный апгрейд: наблюдаемость, DORA, dashboard
+
+| Артефакт | Файлы |
+| :--- | :--- |
+| **Observability-стек** | [`docker-compose.yml`](../docker-compose.yml)<br>[`monitoring/`](../monitoring)<br>[`docs/observability-guide.md`](./observability-guide.md) |
+| **Честная методика DORA** | [`scripts/dora_metrics.py`](../scripts/dora_metrics.py)<br>[`tests/test_dora_metrics.py`](../tests/test_dora_metrics.py)<br>[`docs/dora-methodology.md`](./dora-methodology.md)<br>[`reports/`](../reports) |
+| **Executive Dashboard (динамич.)** | [`scripts/dashboard_data.py`](../scripts/dashboard_data.py)<br>[`scripts/executive_dashboard.py`](../scripts/executive_dashboard.py)<br>[`data/pm/`](../data/pm) |
+| **Архитектура и релиз** | [`docs/final-project-architecture.md`](./final-project-architecture.md)<br>[`docs/final-release-checklist.md`](./final-release-checklist.md)<br>[`docs/FINAL-VERIFICATION-REPORT.md`](./FINAL-VERIFICATION-REPORT.md) |
+| **Governance** | [`CONTRIBUTING.md`](../CONTRIBUTING.md)<br>[`.github/CODEOWNERS`](../.github/CODEOWNERS)<br>[`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)<br>[`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE) |

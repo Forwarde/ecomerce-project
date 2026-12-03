@@ -1,0 +1,7 @@
+{
+  "source": "docs/lab09-sprints-flow-metrics.md (§4 Сравнение метрик потока)",
+  "as_of": "2026-11-15",
+  "sprint1": { "throughput_per_week": 3.0, "avg_cycle_time_hours": 68.0, "p85_cycle_time_hours": 104.0, "wip_current": 5.2 },
+  "sprint2": { "throughput_per_week": 5.0, "avg_cycle_time_hours": 29.5, "p85_cycle_time_hours": 42.0, "wip_current": 2.4 },
+  "cfd_cumulative_done": [0, 1, 2, 3, 5, 7, 9, 11]
+}

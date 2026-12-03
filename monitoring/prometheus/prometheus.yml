@@ -1,0 +1,47 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: atelierflow
+    environment: local
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # AtelierFlow Next.js app: process/build metrics (минимальная инструментализация).
+  # Endpoint доступен только внутри Docker-сети и включается через METRICS_ENABLED.
+  - job_name: atelierflow-app
+    metrics_path: /api/metrics
+    static_configs:
+      - targets: ["atelierflow-web:3000"]
+
+  # Контейнерные метрики (CPU / память / старт контейнера).
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+
+  # Blackbox: проверка доступности и времени ответа HTTP-страниц.
+  - job_name: blackbox-http
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://atelierflow-web:3000/
+          - http://atelierflow-web:3000/login
+          - http://atelierflow-web:3000/admin
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # Node Exporter — необязательный профиль (docker compose --profile node-exporter up -d).
+  # Пока профиль не включён, этот target будет в состоянии DOWN — это ожидаемо.
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["node-exporter:9100"]

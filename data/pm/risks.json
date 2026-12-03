@@ -1,0 +1,27 @@
+{
+  "source": "docs/lab07-raid-stride-compliance.md (§1 Реестр рисков, 20 рисков)",
+  "as_of": "2026-10-20",
+  "critical_threshold": 15,
+  "risks": [
+    { "id": "R-01", "category": "ИБ / Доступ", "description": "Обход авторизации на роутах /admin и утечка базы клиентов", "probability": 3, "impact": 5, "score": 15, "owner": "@Forwarde", "strategy": "Снизить" },
+    { "id": "R-02", "category": "ИБ / Зависимости", "description": "Критическая CVE-уязвимость в npm-пакетах Next.js / Node", "probability": 3, "impact": 5, "score": 15, "owner": "@Forwarde", "strategy": "Снизить" },
+    { "id": "R-03", "category": "Данные / Бизнес", "description": "Ошибочное списание метража ткани при одновременном создании 2 заказов", "probability": 3, "impact": 4, "score": 12, "owner": "Dev Lead", "strategy": "Снизить" },
+    { "id": "R-04", "category": "Заказчик", "description": "Задержка передачи реального прайса и справочника тканей от владелицы ателье", "probability": 4, "impact": 3, "score": 12, "owner": "@Forwardzhemae", "strategy": "Снизить" },
+    { "id": "R-05", "category": "Команда", "description": "Выпадение ведущего разработчика во время рубежной сессии (Bus Factor = 1)", "probability": 3, "impact": 4, "score": 12, "owner": "@Forwarde", "strategy": "Снизить" },
+    { "id": "R-06", "category": "ИБ / Секреты", "description": "Случайный коммит токенов, паролей или ключей API в публичный GitHub", "probability": 2, "impact": 5, "score": 10, "owner": "@Forwarde", "strategy": "Избежать" },
+    { "id": "R-07", "category": "НФТ / Нагрузка", "description": "Деградация времени ответа (p95 > 1000 мс) при наплыве клиентов", "probability": 2, "impact": 5, "score": 10, "owner": "QA / SRE", "strategy": "Снизить" },
+    { "id": "R-08", "category": "Комплаенс РК", "description": "Нарушение Закона РК «О персональных данных» (сбор телефонов без согласия)", "probability": 2, "impact": 5, "score": 10, "owner": "@Forwarde", "strategy": "Избежать" },
+    { "id": "R-09", "category": "Скоуп", "description": "Расползание скоупа (Scope Creep): просьбы добавить 1С и WhatsApp-бота до MVP", "probability": 4, "impact": 2, "score": 8, "owner": "@Forwardzhemae", "strategy": "Избежать" },
+    { "id": "R-10", "category": "Эксплуатация", "description": "Потеря базы заказов при сбое диска сервера", "probability": 2, "impact": 4, "score": 8, "owner": "QA / SRE", "strategy": "Снизить" },
+    { "id": "R-11", "category": "Юзабилити", "description": "Саботаж системы закройщиками из-за сложного интерфейса ввода мерок", "probability": 3, "impact": 3, "score": 9, "owner": "@Forwardzhemae", "strategy": "Снизить" },
+    { "id": "R-12", "category": "Инфраструктура", "description": "Недоступность облачных раннеров GitHub Actions перед сдачей ЛЗ", "probability": 2, "impact": 3, "score": 6, "owner": "@Forwarde", "strategy": "Принять / План Б" },
+    { "id": "R-13", "category": "ИИ-риски", "description": "Галлюцинации ИИ-ассистента при генерации кода или расчетов TCO", "probability": 3, "impact": 3, "score": 9, "owner": "Вся команда", "strategy": "Снизить" },
+    { "id": "R-14", "category": "ИИ-приватность", "description": "Передача реальных ПДн клиентов ателье во внешние облачные LLM", "probability": 2, "impact": 4, "score": 8, "owner": "@Forwarde", "strategy": "Избежать" },
+    { "id": "R-15", "category": "Миграция данных", "description": "Ошибки кодировки кириллицы при импорте старой базы Excel", "probability": 3, "impact": 2, "score": 6, "owner": "Dev Lead", "strategy": "Снизить" },
+    { "id": "R-16", "category": "Интеграция", "description": "Конфликты слияния веток перед демо заказчику", "probability": 3, "impact": 2, "score": 6, "owner": "@Forwarde", "strategy": "Снизить" },
+    { "id": "R-17", "category": "Окружение", "description": "Различие поведения приложения на Windows-ноутбуках и Linux в CI", "probability": 2, "impact": 3, "score": 6, "owner": "@Forwarde", "strategy": "Снизить" },
+    { "id": "R-18", "category": "Качество данных", "description": "Ввод некорректных мерок (отрицательных или в мм вместо см)", "probability": 3, "impact": 2, "score": 6, "owner": "QA / SRE", "strategy": "Снизить" },
+    { "id": "R-19", "category": "Доступность", "description": "Падение контейнера приложения в рабочее время ателье без уведомления", "probability": 2, "impact": 4, "score": 8, "owner": "QA / SRE", "strategy": "Снизить" },
+    { "id": "R-20", "category": "Передача в прод", "description": "Администратор ателье забыл пароль или порядок перезапуска после курса", "probability": 3, "impact": 2, "score": 6, "owner": "@Forwardzhemae", "strategy": "Снизить" }
+  ]
+}
