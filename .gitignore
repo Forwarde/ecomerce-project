@@ -17,3 +17,9 @@ k6-summary*.json
 # OS / IDE
 .DS_Store
 Thumbs.db
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Office temporary lock files
+~$*
