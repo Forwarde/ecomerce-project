@@ -12,7 +12,7 @@ const links: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/admin/clients", label: "Клиенты", icon: Users },
 ];
 
-export function Sidebar() {
+export function Sidebar({ username }: { username: string }) {
   const pathname = usePathname();
   return (
     <aside className="sidebar">
@@ -25,7 +25,7 @@ export function Sidebar() {
         })}
         <LogoutButton />
       </nav>
-      <div className="sidebar-bottom"><div className="user-chip"><span className="user-avatar">АК</span><span>Алия Касымова<br /><small className="muted">Администратор</small></span></div></div>
+      <div className="sidebar-bottom"><div className="user-chip"><span className="user-avatar">{username.slice(0, 2).toUpperCase()}</span><span>{username}<br /><small className="muted">GitHub-коллаборатор</small></span></div></div>
     </aside>
   );
 }

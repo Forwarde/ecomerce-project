@@ -35,6 +35,20 @@ test('middleware.ts protects /admin route and redirects to /login (NFR-04)', () 
   assert.match(mw, /login/i, 'middleware must redirect unauthenticated users to /login');
 });
 
+test('GitHub sign-in is connected to collaborator verification and signed admin sessions', () => {
+  const loginPage = fs.readFileSync(path.join(APP_ROOT, 'app/login/page.tsx'), 'utf8');
+  const callback = fs.readFileSync(path.join(APP_ROOT, 'app/api/auth/github/callback/route.ts'), 'utf8');
+  const adminLayout = fs.readFileSync(path.join(APP_ROOT, 'app/admin/layout.tsx'), 'utf8');
+  const sidebar = fs.readFileSync(path.join(APP_ROOT, 'components/admin/sidebar.tsx'), 'utf8');
+
+  assert.match(loginPage, /href="\/api\/auth\/github"/);
+  assert.match(callback, /isRepositoryCollaborator/);
+  assert.match(callback, /createAdminSessionToken/);
+  assert.match(adminLayout, /getAdminSession/);
+  assert.match(adminLayout, /username={session\.login}/);
+  assert.match(sidebar, /GitHub-коллаборатор/);
+});
+
 test('Load test (k6) defines SLA thresholds p95 < 1000ms and error rate < 5%', () => {
   const k6Path = path.join(REPO_ROOT, 'k6', 'load-test.js');
   assert.ok(fs.existsSync(k6Path), 'k6/load-test.js must exist');
